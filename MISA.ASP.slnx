@@ -1,0 +1,5 @@
+<Solution>
+  <Project Path="MISA.ASP.Api/MISA.ASP.Api.csproj" />
+  <Project Path="MISA.ASP.Core/MISA.ASP.Core.csproj" />
+  <Project Path="MISA.ASP.Infrastructure/MISA.ASP.Infrastructure.csproj" />
+</Solution>
