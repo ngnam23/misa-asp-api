@@ -16,4 +16,12 @@
     <ProjectReference Include="..\MISA.ASP.Infrastructure\MISA.ASP.Infrastructure.csproj" />
   </ItemGroup>
 
+  <ItemGroup>
+    <EditorConfigFiles Remove="D:\Workspace\C#\Architect\MISA.ASP\MISA.ASP.Api\.editorconfig" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Include="D:\Workspace\C#\Architect\MISA.ASP\MISA.ASP.Api\.editorconfig" />
+  </ItemGroup>
+
 </Project>

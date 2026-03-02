@@ -1,8 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
-
-namespace MISA.ASP.Core.Entities
+﻿namespace MISA.ASP.Core.Entities
 {
     public class Employee
     {
@@ -37,6 +33,8 @@ namespace MISA.ASP.Core.Entities
         /// NVARCHAR(50)
         /// </summary>
         public string UnitCode { get; set; } = null!;
+        public string? UnitName { get; set; } = null!;
+        public Guid UnitID { get; set; }
 
         /// <summary>
         /// Tài khoản phải thu

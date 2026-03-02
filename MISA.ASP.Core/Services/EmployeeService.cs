@@ -32,6 +32,24 @@ namespace MISA.ASP.Core.Services
             }
         }
 
+        public async Task<ServiceResult<Guid>> CreateEmployee(CreateEmployeeRequest request)
+        {
+            try
+            {
+                var id = await _employeeRepo.Create(request);
+
+                return ServiceResult<Guid>.Success(id);
+            }
+            catch (ArgumentException ex)
+            {
+                return ServiceResult<Guid>.Failure(ex.Message);
+            }
+            catch (Exception ex)
+            {
+                return ServiceResult<Guid>.Failure(ex.Message);
+            }
+        }
+
         public async Task<ServiceResult<int>> DeleteEmployeeByIds(string ids)
         {
             try
@@ -44,9 +62,27 @@ namespace MISA.ASP.Core.Services
             {
                 return ServiceResult<int>.Failure(ex.Message);
             }
-            catch (Exception)
+            catch (Exception ex)
             {
-                return ServiceResult<int>.Failure("Lỗi server");
+                return ServiceResult<int>.Failure(ex.Message);
+            }
+        }
+
+        public async Task<ServiceResult<EmployeeDetailResponse>> GetEmployeeDetail(Guid id)
+        {
+            try
+            {
+                var employee = await _employeeRepo.GetById(id);
+
+                return ServiceResult<EmployeeDetailResponse>.Success(employee);
+            }
+            catch (ArgumentException ex)
+            {
+                return ServiceResult<EmployeeDetailResponse>.Failure(ex.Message);
+            }
+            catch (Exception ex)
+            {
+                return ServiceResult<EmployeeDetailResponse>.Failure(ex.Message);
             }
         }
 
@@ -78,6 +114,24 @@ namespace MISA.ASP.Core.Services
                     Meta = null,
                     Error = ex.Message,
                 };
+            }
+        }
+
+        public async Task<ServiceResult<int>> UpdateEmployee(UpdateEmployeeRequest request)
+        {
+            try
+            {
+                var rows = await _employeeRepo.Update(request);
+
+                return ServiceResult<int>.Success(rows);
+            }
+            catch (ArgumentException ex)
+            {
+                return ServiceResult<int>.Failure(ex.Message);
+            }
+            catch (Exception ex)
+            {
+                return ServiceResult<int>.Failure(ex.Message);
             }
         }
     }

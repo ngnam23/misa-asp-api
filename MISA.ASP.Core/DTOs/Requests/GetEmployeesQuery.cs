@@ -1,8 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
-
-namespace MISA.ASP.Core.DTOs.Requests
+﻿namespace MISA.ASP.Core.DTOs.Requests
 {
     public class GetEmployeesQuery
     {
